@@ -150,12 +150,12 @@ export const About = () => {
                 >
                   {/* Photo Column */}
                   <div className={`lg:col-span-5 ${photoOnRight ? 'lg:order-2' : 'lg:order-1'}`}>
-                    <div className="relative aspect-[4/4] w-full overflow-hidden rounded-3xl bg-yunify-soft">
+                    <div className="relative mx-auto aspect-[3/4] w-full max-w-[340px] overflow-hidden rounded-3xl bg-yunify-soft">
                       {director.imageUrl ? (
                         <img
                           src={director.imageUrl}
                           alt={`${director.name} — ${director.role}`}
-                          className={`h-full w-full object-cover ${director.imagePosition ?? 'object-top'}`}
+                          className={`h-full w-full object-cover ${director.imagePosition ?? 'object-bottom'}`}
                         />
                       ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center border-2 border-dashed border-brand-purple/25 bg-brand-surface text-center">
