@@ -17,8 +17,7 @@ const DIRECTORS = [
   {
     name: 'Yogesh Bhavasar',
     role: 'Director',
-    // Place photo at frontend/public/directors/yogesh-bhavasar.jpg and set imageUrl when ready
-    imageUrl: null,
+    imageUrl: '/directors/yogesh-bhavasar.jpg',
     accent: '#4059D8',
     summary:
       'Overseeing workforce operations, talent acquisition frameworks, and multi-sector delivery standards—empowering partner organizations with dependable teams and scalable business support.',
