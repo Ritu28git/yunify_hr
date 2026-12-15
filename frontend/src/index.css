@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #151b35;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #20bce0;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-yunify-gradient {
+    background: linear-gradient(135deg, #c32b9b 0%, #7928b5 36%, #4059d8 72%, #20bce0 100%);
+  }
+
+  .bg-yunify-soft {
+    background: linear-gradient(
+      135deg,
+      rgba(195, 43, 155, 0.08) 0%,
+      rgba(121, 40, 181, 0.08) 38%,
+      rgba(64, 89, 216, 0.08) 72%,
+      rgba(32, 188, 224, 0.09) 100%
+    );
+  }
+
+  .text-yunify-gradient {
+    background: linear-gradient(120deg, #c32b9b 0%, #7928b5 35%, #4059d8 70%, #20bce0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .border-yunify-glow {
+    box-shadow:
+      0 0 0 1px rgba(121, 40, 181, 0.14),
+      0 18px 40px -16px rgba(64, 89, 216, 0.22);
+  }
+}
+
+/* Visually hidden utility keeping assistive-tech access */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgba(21, 27, 53, 0.6);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Validation after interaction only */
+.yunify-input:user-invalid {
+  border-color: #c32b9b;
+  background-color: rgba(195, 43, 155, 0.04);
+}
+
+.yunify-input:user-valid {
+  border-color: rgba(32, 188, 224, 0.75);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
