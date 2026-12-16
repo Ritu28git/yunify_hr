@@ -21,14 +21,58 @@ export const setStoredToken = (token) => {
   }
 };
 
+const NOTIFICATION_EMAIL = 'yunifyhritsolutions@gmail.com';
+const FORMSUBMIT_AJAX_URL = `https://formsubmit.co/ajax/${NOTIFICATION_EMAIL}`;
+
 export class ApiError extends Error {
-  constructor(message, status, details) {
+  constructor(message, status, details, hasJsonError = false) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
     this.details = details;
+    this.hasJsonError = hasJsonError;
   }
 }
+
+export const isBackendValidationError = (err) =>
+  err instanceof ApiError &&
+  err.hasJsonError &&
+  err.status >= 400 &&
+  err.status < 500 &&
+  err.status !== 404;
+
+/**
+ * Sends form submission details (and optional file attachment) directly to the
+ * company Gmail inbox via FormSubmit AJAX, working even without a live backend.
+ */
+export const sendEmailNotification = async ({ subject, fields, attachment }) => {
+  const formData = new FormData();
+  formData.append('_subject', subject);
+  formData.append('_template', 'table');
+
+  for (const [key, value] of Object.entries(fields)) {
+    if (value !== undefined && value !== null && String(value).trim() !== '') {
+      formData.append(key, String(value).trim());
+    }
+  }
+
+  if (attachment instanceof File) {
+    formData.append('attachment', attachment, attachment.name);
+  }
+
+  const response = await fetch(FORMSUBMIT_AJAX_URL, {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: formData,
+  });
+
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.success === 'false' || result?.success === false) {
+    throw new Error(result?.message || 'Unable to send email notification right now.');
+  }
+
+  return result;
+};
 
 export const apiRequest = async (path, options = {}) => {
   const { method = 'GET', body, auth = false, signal } = options;
@@ -59,7 +103,7 @@ export const apiRequest = async (path, options = {}) => {
 
   if (!response.ok) {
     const message = data?.message || `Request failed (${response.status})`;
-    throw new ApiError(message, response.status, data?.details);
+    throw new ApiError(message, response.status, data?.details, Boolean(data));
   }
 
   return data;

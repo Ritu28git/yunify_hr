@@ -3,7 +3,7 @@ export const COMPANY_INFO = {
   shortName: 'Yunify',
   tagline: 'Empowering Growth · Talent · Technology',
   contact: {
-    email: 'Email address pending',
+    email: 'yunifyhritsolutions@gmail.com',
     address:
       '3rd Floor, 3/9,Pani Tanki, KeSamneGaliNo9 MNo 101460, Indore Pardesipura, Indore, Indore, Madhya Pradesh, India, 452003',
   },
@@ -217,6 +217,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Retail & Consumer Electronics',
     engagementType: 'HR Recruitment',
     summary: 'Store-level retail hiring and customer-facing workforce support across consumer electronics showrooms.',
+    logoUrl: '/clients/lotus-electronics.png',
     accentColor: '#C32B9B',
   },
   {
@@ -233,6 +234,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Food & Beverage & Hospitality',
     engagementType: 'Staffing Solutions',
     summary: 'Hospitality and quick-service outlet staffing across expanding cafe locations.',
+    logoUrl: '/clients/chai-sutta-bar.png',
     accentColor: '#4059D8',
   },
   {
@@ -241,6 +243,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'E-Commerce & Quick Commerce',
     engagementType: 'HR Recruitment',
     summary: 'Rapid fulfillment and operations talent acquisition for on-demand service delivery.',
+    logoUrl: '/clients/pronto.png',
     accentColor: '#20BCE0',
   },
   {
@@ -249,6 +252,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Banking & Financial Services',
     engagementType: 'HR Recruitment',
     summary: 'Field executive recruitment and branch operations hiring for microfinance services.',
+    logoUrl: '/clients/satin-micro-finance.png',
     accentColor: '#C32B9B',
   },
   {
@@ -257,6 +261,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Banking & Financial Services',
     engagementType: 'Staffing Solutions',
     summary: 'Financial services staffing and customer acquisition team support.',
+    logoUrl: '/clients/bajaj-finance.png',
     accentColor: '#7928B5',
   },
   {
@@ -264,6 +269,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     name: 'Kampoo Food Private Limited',
     industry: 'Food & Beverage & Hospitality',
     engagementType: 'HR Recruitment',
+    logoUrl: '/clients/kampoo-food.jpg',
     summary: 'Operations, kitchen, and hospitality workforce recruitment for food service teams.',
     accentColor: '#4059D8',
   },
@@ -273,14 +279,16 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'E-Commerce & Quick Commerce',
     engagementType: 'Staffing Solutions',
     summary: 'Warehouse, dark-store, and last-mile logistics staffing for online grocery operations.',
+    logoUrl: '/clients/bigbasket.jpg',
     accentColor: '#20BCE0',
   },
   {
     _id: 'client-9',
-    name: 'Altuist',
+    name: 'Altruist',
     industry: 'IT & ITES',
     engagementType: 'HR Recruitment',
     summary: 'Technical, customer experience, and process operations hiring for ITES teams.',
+    logoUrl: '/clients/altruist.png',
     accentColor: '#C32B9B',
   },
   {
@@ -289,6 +297,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Corporate & Professional Services',
     engagementType: 'IT Solutions',
     summary: 'Technology enablement and skilled workforce support for enterprise operations.',
+    logoUrl: '/clients/airvincible.png',
     accentColor: '#7928B5',
   },
   {
@@ -297,6 +306,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Food & Beverage & Hospitality',
     engagementType: 'Staffing Solutions',
     summary: 'Front-of-house service and outlet staffing support for hospitality operations.',
+    logoUrl: '/clients/cafe-j3.jpg',
     accentColor: '#4059D8',
   },
   {
@@ -305,6 +315,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'IT & ITES',
     engagementType: 'HR Recruitment',
     summary: 'Customer support, BPO, and ITES talent sourcing and onboarding coordination.',
+    logoUrl: '/clients/technotask.jpg',
     accentColor: '#20BCE0',
   },
   {
@@ -313,6 +324,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Banking & Financial Services',
     engagementType: 'Staffing Solutions',
     summary: 'Merchant onboarding, field sales, and operations staffing for digital payments.',
+    logoUrl: '/clients/paytm.png',
     accentColor: '#C32B9B',
   },
   {
@@ -321,6 +333,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Food & Beverage & Hospitality',
     engagementType: 'HR Recruitment',
     summary: 'Hospitality recruitment across guest relations, front desk, and hotel operations.',
+    logoUrl: '/clients/hotel-infinity.png',
     accentColor: '#7928B5',
   },
   {
@@ -329,6 +342,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Retail & Modern Trade',
     engagementType: 'Staffing Solutions',
     summary: 'Supermarket floor staffing, billing, and supply-chain workforce deployment.',
+    logoUrl: '/clients/dmart.png',
     accentColor: '#4059D8',
   },
   {
@@ -337,14 +351,16 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Retail & Modern Trade',
     engagementType: 'Payroll Management',
     summary: 'Showroom talent support and structured payroll administration for retail teams.',
+    logoUrl: '/clients/swarn-prabha-jewellers.jpg',
     accentColor: '#20BCE0',
   },
   {
     _id: 'client-17',
-    name: 'Yatri Guard',
-    industry: 'Corporate & Professional Services',
-    engagementType: 'IT Solutions',
-    summary: 'Workforce coordination and digital technology support for travel and security services.',
+    name: 'YatriKart',
+    industry: 'Retail & Modern Trade',
+    engagementType: 'Staffing Solutions',
+    summary: 'Workforce coordination and retail support for transit-commerce operations.',
+    logoUrl: '/clients/yatrikart.png',
     accentColor: '#C32B9B',
   },
   {
@@ -352,6 +368,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     name: 'Pragati Corporation Infrastructure Private Limited',
     industry: 'Manufacturing & Industrial Units',
     engagementType: 'Staffing Solutions',
+    logoUrl: '/clients/pragati-corporation.jpg',
     summary: 'Project staffing and administrative HR support for infrastructure operations.',
     accentColor: '#7928B5',
   },
@@ -361,6 +378,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Corporate & Professional Services',
     engagementType: 'HR Recruitment',
     summary: 'Corporate hiring and specialist talent placement across business functions.',
+    logoUrl: '/clients/high-spring.png',
     accentColor: '#4059D8',
   },
   {
@@ -369,6 +387,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Logistics & Supply Chain',
     engagementType: 'Staffing Solutions',
     summary: 'Hub operations and distribution network staffing for B2B logistics.',
+    logoUrl: '/clients/elasticrun.jpg',
     accentColor: '#20BCE0',
   },
   {
@@ -377,14 +396,16 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Corporate & Professional Services',
     engagementType: 'IT Solutions',
     summary: 'Technology consulting support and professional team recruitment.',
+    logoUrl: '/clients/vision-360.png',
     accentColor: '#C32B9B',
   },
   {
     _id: 'client-22',
-    name: 'Borger Paints',
+    name: 'Berger Paints',
     industry: 'Manufacturing & Industrial Units',
     engagementType: 'HR Recruitment',
     summary: 'Sales, distribution, and plant operations recruitment across regional markets.',
+    logoUrl: '/clients/berger-paints.png',
     accentColor: '#7928B5',
   },
   {
@@ -392,6 +413,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     name: 'My Dream Food',
     industry: 'FMCG & Consumer Goods',
     engagementType: 'Staffing Solutions',
+    logoUrl: '/clients/my-dream-food.jpg',
     summary: 'Production, packaging, and distribution staffing for food & FMCG operations.',
     accentColor: '#4059D8',
   },
@@ -401,6 +423,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'E-Commerce & Quick Commerce',
     engagementType: 'HR Recruitment',
     summary: 'E-commerce operations, seller support, and fulfillment talent acquisition.',
+    logoUrl: '/clients/meesho.png',
     accentColor: '#20BCE0',
   },
   {
@@ -409,6 +432,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Automobile & Engineering',
     engagementType: 'Staffing Solutions',
     summary: 'Hub operations, inspection, and customer experience staffing for automotive retail.',
+    logoUrl: '/clients/spinny.png',
     accentColor: '#C32B9B',
   },
   {
@@ -417,6 +441,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Food & Beverage & Hospitality',
     engagementType: 'Staffing Solutions',
     summary: 'Store-level QSR staffing and delivery operations workforce support.',
+    logoUrl: '/clients/dominos.jpg',
     accentColor: '#7928B5',
   },
   {
@@ -425,6 +450,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'FMCG & Consumer Goods',
     engagementType: 'HR Recruitment',
     summary: 'FMCG sales, supply chain, and manufacturing support recruitment.',
+    logoUrl: '/clients/balaji-wafers.png',
     accentColor: '#4059D8',
   },
   {
@@ -433,6 +459,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'E-Commerce & Quick Commerce',
     engagementType: 'Staffing Solutions',
     summary: 'Quick-commerce dark-store staffing and hyperlocal delivery team coordination.',
+    logoUrl: '/clients/blinkit.png',
     accentColor: '#20BCE0',
   },
   {
@@ -441,6 +468,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'E-Commerce & Quick Commerce',
     engagementType: 'Staffing Solutions',
     summary: 'High-velocity dark-store operations and rapid-delivery workforce deployment.',
+    logoUrl: '/clients/zepto.png',
     accentColor: '#C32B9B',
   },
   {
@@ -449,6 +477,7 @@ export const OFFICIAL_CLIENTS_LIST = [
     industry: 'Automobile & Engineering',
     engagementType: 'HR Recruitment',
     summary: 'Automotive dealership, technical, and operational workforce recruitment support.',
+    logoUrl: '/clients/maruti-suzuki.png',
     accentColor: '#7928B5',
   },
 ];

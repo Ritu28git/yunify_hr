@@ -11,8 +11,54 @@ const ENGAGEMENT_COLORS = {
   'Integrated HR & IT': '#7928B5',
 };
 
+const CLIENT_LOGO_MAP = {
+  'lotus electronics': '/clients/lotus-electronics.png',
+  'chai sutta bar': '/clients/chai-sutta-bar.png',
+  pronto: '/clients/pronto.png',
+  'satin micro finance': '/clients/satin-micro-finance.png',
+  'bajaj finance': '/clients/bajaj-finance.png',
+  'kampoo food private limited': '/clients/kampoo-food.jpg',
+  'camp of food private limited': '/clients/kampoo-food.jpg',
+  bigbasket: '/clients/bigbasket.jpg',
+  altruist: '/clients/altruist.png',
+  altuist: '/clients/altruist.png',
+  airvincible: '/clients/airvincible.png',
+  'cafe j3': '/clients/cafe-j3.jpg',
+  technotask: '/clients/technotask.jpg',
+  technotasks: '/clients/technotask.jpg',
+  paytm: '/clients/paytm.png',
+  'hotel infinity': '/clients/hotel-infinity.png',
+  dmart: '/clients/dmart.png',
+  'swarn prabha jewellers': '/clients/swarn-prabha-jewellers.jpg',
+  yatrikart: '/clients/yatrikart.png',
+  'yatri guard': '/clients/yatrikart.png',
+  'pragati corporation infrastructure private limited': '/clients/pragati-corporation.jpg',
+  'high spring': '/clients/high-spring.png',
+  highspring: '/clients/high-spring.png',
+  elasticrun: '/clients/elasticrun.jpg',
+  'vision 360': '/clients/vision-360.png',
+  'berger paints': '/clients/berger-paints.png',
+  'borger paints': '/clients/berger-paints.png',
+  'my dream food': '/clients/my-dream-food.jpg',
+  meesho: '/clients/meesho.png',
+  spinny: '/clients/spinny.png',
+  "domino's": '/clients/dominos.jpg',
+  dominos: '/clients/dominos.jpg',
+  'balaji wafers': '/clients/balaji-wafers.png',
+  blinkit: '/clients/blinkit.png',
+  zepto: '/clients/zepto.png',
+  'maruti suzuki': '/clients/maruti-suzuki.png',
+};
+
+const resolveClientLogo = (client) => {
+  if (client.logoUrl) return client.logoUrl;
+  const key = String(client.name || '').trim().toLowerCase();
+  return CLIENT_LOGO_MAP[key] || null;
+};
+
 const ClientCard = ({ client, isCenter, onSelect }) => {
   const accent = client.accentColor || ENGAGEMENT_COLORS[client.engagementType] || '#7928B5';
+  const logoSrc = resolveClientLogo(client);
 
   const cardStyle = isCenter
     ? {
@@ -35,15 +81,18 @@ const ClientCard = ({ client, isCenter, onSelect }) => {
       <div>
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            {client.logoUrl ? (
-              <img
-                src={client.logoUrl}
-                alt={`${client.name} logo`}
-                className="h-11 w-11 shrink-0 rounded-xl border border-brand-navy/10 object-contain p-1"
-              />
+            {logoSrc ? (
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-brand-navy/10 bg-white p-1 shadow-sm">
+                <img
+                  src={logoSrc}
+                  alt={`${client.name} logo`}
+                  loading="lazy"
+                  className="h-full w-full object-contain"
+                />
+              </div>
             ) : (
               <div
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl text-white shadow-sm"
                 style={{
                   backgroundColor: accent,
                   boxShadow: isCenter ? `0 0 18px ${accent}75` : undefined,

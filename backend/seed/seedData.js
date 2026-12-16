@@ -21,7 +21,7 @@ const OFFICIAL_CLIENTS = [
   { name: 'Hotel Infinity', industry: 'Food & Beverage & Hospitality', engagementType: 'HR Recruitment', summary: 'Hospitality recruitment across guest relations, front desk, and hotel operations.', displayOrder: 14 },
   { name: 'DMart', industry: 'Retail & Modern Trade', engagementType: 'Staffing Solutions', summary: 'Supermarket floor staffing, billing, and supply-chain workforce deployment.', displayOrder: 15 },
   { name: 'Swarn Prabha Jewellers', industry: 'Retail & Modern Trade', engagementType: 'Payroll Management', summary: 'Showroom talent support and structured payroll administration for retail teams.', displayOrder: 16 },
-  { name: 'Yatri Guard', industry: 'Corporate & Professional Services', engagementType: 'IT Solutions', summary: 'Workforce coordination and digital technology support for travel and security services.', displayOrder: 17 },
+  { name: 'YatriKart', industry: 'Retail & Modern Trade', engagementType: 'Staffing Solutions', summary: 'Workforce coordination and retail support for transit-commerce operations.', displayOrder: 17 },
   { name: 'Pragati Corporation Infrastructure Private Limited', industry: 'Manufacturing & Industrial Units', engagementType: 'Staffing Solutions', summary: 'Project staffing and administrative HR support for infrastructure operations.', displayOrder: 18 },
   { name: 'High Spring', industry: 'Corporate & Professional Services', engagementType: 'HR Recruitment', summary: 'Corporate hiring and specialist talent placement across business functions.', displayOrder: 19 },
   { name: 'ElasticRun', industry: 'Logistics & Supply Chain', engagementType: 'Staffing Solutions', summary: 'Hub operations and distribution network staffing for B2B logistics.', displayOrder: 20 },

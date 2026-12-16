@@ -1,7 +1,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Search, Bookmark, X, CheckCircle2, AlertCircle, Upload } from 'lucide-react';
-import { apiRequest, ApiError } from '../api/client';
+import { apiRequest, isBackendValidationError, sendEmailNotification } from '../api/client';
 import { CAREER_JOBS, EDUCATION_OPTIONS, EXPERIENCE_OPTIONS } from '../data/careerJobs';
+import { INDIAN_STATES, UNION_TERRITORIES, DISTRICTS_BY_STATE } from '../data/indiaStatesDistricts';
 
 const SAVED_JOBS_KEY = 'yunify_saved_jobs';
 
@@ -9,11 +10,13 @@ const INITIAL_FORM = {
   fullName: '',
   mobileNumber: '',
   whatsappNumber: '',
-  city: '',
+  state: '',
+  district: '',
   age: '',
   education: '12th',
   experience: 'Fresher',
   resumeFileName: '',
+  resumeFile: null,
 };
 
 const loadSavedIds = () => {
@@ -45,6 +48,11 @@ export const Career = () => {
     if (!q) return CAREER_JOBS;
     return CAREER_JOBS.filter((job) => job.title.toLowerCase().includes(q));
   }, [searchQuery]);
+
+  const availableDistricts = useMemo(
+    () => (form.state ? DISTRICTS_BY_STATE[form.state] || [] : []),
+    [form.state]
+  );
 
   useEffect(() => {
     try {
@@ -102,6 +110,10 @@ export const Career = () => {
       if (name === 'mobileNumber' && sameAsMobile) {
         next.whatsappNumber = value;
       }
+      if (name === 'state') {
+        const nextDistricts = DISTRICTS_BY_STATE[value] || [];
+        next.district = nextDistricts.length === 1 ? nextDistricts[0] : '';
+      }
       return next;
     });
   };
@@ -115,10 +127,11 @@ export const Career = () => {
   };
 
   const handleResumeChange = (event) => {
-    const file = event.target.files?.[0];
+    const file = event.target.files?.[0] || null;
     setForm((prev) => ({
       ...prev,
       resumeFileName: file ? file.name : '',
+      resumeFile: file,
     }));
   };
 
@@ -134,11 +147,28 @@ export const Career = () => {
       fullName: form.fullName.trim(),
       mobileNumber: form.mobileNumber.trim(),
       whatsappNumber: form.whatsappNumber.trim(),
-      city: form.city.trim(),
+      city: `${form.district}, ${form.state}`.slice(0, 100),
       age: Number(form.age),
       education: form.education,
       experience: form.experience,
       resumeFileName: form.resumeFileName,
+    };
+
+    const emailOptions = {
+      subject: `New Job Application: ${selectedJob.title} - ${payload.fullName}`,
+      fields: {
+        'Job Role': payload.jobTitle,
+        'Full Name': payload.fullName,
+        'Mobile Number': payload.mobileNumber,
+        'WhatsApp Number': payload.whatsappNumber,
+        State: form.state,
+        'City / District': form.district,
+        Age: payload.age,
+        Education: payload.education,
+        Experience: payload.experience,
+        'Resume File': payload.resumeFileName || 'Not attached',
+      },
+      attachment: form.resumeFile,
     };
 
     try {
@@ -146,15 +176,23 @@ export const Career = () => {
         method: 'POST',
         body: payload,
       });
+      await sendEmailNotification(emailOptions).catch(() => null);
       setSubmittedSuccess(true);
       setForm(INITIAL_FORM);
     } catch (err) {
-      if (err instanceof ApiError && err.status >= 400 && err.status < 500) {
+      if (isBackendValidationError(err)) {
         setSubmitError(err.message || 'Please check your details and try again.');
       } else {
-        // Graceful fallback if backend is offline during static frontend preview
-        setSubmittedSuccess(true);
-        setForm(INITIAL_FORM);
+        try {
+          await sendEmailNotification(emailOptions);
+          setSubmittedSuccess(true);
+          setForm(INITIAL_FORM);
+        } catch (emailErr) {
+          setSubmitError(
+            emailErr.message ||
+              'Unable to submit right now. Please try again or email yunifyhritsolutions@gmail.com.'
+          );
+        }
       }
     } finally {
       setSubmitting(false);
@@ -433,23 +471,65 @@ export const Career = () => {
 
                 <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="career-city" className="block text-sm font-semibold text-brand-navy">
-                      City <span aria-hidden="true">*</span>
+                    <label htmlFor="career-state" className="block text-sm font-semibold text-brand-navy">
+                      State <span aria-hidden="true">*</span>
                     </label>
-                    <input
-                      id="career-city"
-                      name="city"
-                      type="text"
+                    <select
+                      id="career-state"
+                      name="state"
                       required
-                      maxLength={100}
-                      autoComplete="address-level2"
-                      value={form.city}
+                      autoComplete="address-level1"
+                      value={form.state}
                       onChange={handleFieldChange}
-                      placeholder="Your city"
-                      className="yunify-input mt-1 min-h-[46px] w-full rounded-2xl border border-brand-navy/15 px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
-                    />
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
+                    >
+                      <option value="" disabled>
+                        Select State
+                      </option>
+                      <optgroup label="States (29)">
+                        {INDIAN_STATES.map((stateName) => (
+                          <option key={stateName} value={stateName}>
+                            {stateName}
+                          </option>
+                        ))}
+                      </optgroup>
+                      <optgroup label="Union Territories">
+                        {UNION_TERRITORIES.map((utName) => (
+                          <option key={utName} value={utName}>
+                            {utName}
+                          </option>
+                        ))}
+                      </optgroup>
+                    </select>
                   </div>
 
+                  <div>
+                    <label htmlFor="career-district" className="block text-sm font-semibold text-brand-navy">
+                      City / District <span aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="career-district"
+                      name="district"
+                      required
+                      disabled={!form.state}
+                      autoComplete="address-level2"
+                      value={form.district}
+                      onChange={handleFieldChange}
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-brand-navy/50"
+                    >
+                      <option value="" disabled>
+                        {form.state ? 'Select District / City' : 'Select State First'}
+                      </option>
+                      {availableDistricts.map((districtName) => (
+                        <option key={districtName} value={districtName}>
+                          {districtName}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid gap-3.5 sm:grid-cols-3">
                   <div>
                     <label htmlFor="career-age" className="block text-sm font-semibold text-brand-navy">
                       Age <span aria-hidden="true">*</span>
@@ -465,12 +545,10 @@ export const Career = () => {
                       value={form.age}
                       onChange={handleFieldChange}
                       placeholder="e.g. 24"
-                      className="yunify-input mt-1 min-h-[46px] w-full rounded-2xl border border-brand-navy/15 px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
                     />
                   </div>
-                </div>
 
-                <div className="grid gap-3.5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="career-education" className="block text-sm font-semibold text-brand-navy">
                       Education <span aria-hidden="true">*</span>
@@ -481,7 +559,7 @@ export const Career = () => {
                       required
                       value={form.education}
                       onChange={handleFieldChange}
-                      className="yunify-input mt-1 min-h-[46px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
                     >
                       {EDUCATION_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>
@@ -501,7 +579,7 @@ export const Career = () => {
                       required
                       value={form.experience}
                       onChange={handleFieldChange}
-                      className="yunify-input mt-1 min-h-[46px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-3.5 py-2 text-base text-brand-navy focus:border-blue-600"
                     >
                       {EXPERIENCE_OPTIONS.map((opt) => (
                         <option key={opt} value={opt}>

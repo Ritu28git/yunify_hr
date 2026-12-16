@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Send, CheckCircle2, AlertCircle, Building2, MailCheck, Briefcase } from 'lucide-react';
-import { apiRequest } from '../api/client';
+import { apiRequest, isBackendValidationError, sendEmailNotification } from '../api/client';
 import { COMPANY_INFO } from '../data/companyContent';
 
 const INITIAL_FORM = {
@@ -36,11 +36,24 @@ export const Contact = () => {
     setSubmitting(true);
     setStatusMessage(null);
 
+    const emailOptions = {
+      subject: `New Business Inquiry: ${form.serviceInterest} - ${form.fullName.trim()}`,
+      fields: {
+        'Full Name': form.fullName.trim(),
+        'Company / Organization': form.companyName.trim() || 'Not provided',
+        Email: form.email.trim(),
+        Phone: form.phone.trim() || 'Not provided',
+        'Service Interest': form.serviceInterest,
+        Message: form.message.trim(),
+      },
+    };
+
     try {
       const response = await apiRequest('/inquiries', {
         method: 'POST',
         body: form,
       });
+      await sendEmailNotification(emailOptions).catch(() => null);
       setStatusMessage({
         type: 'success',
         text:
@@ -49,10 +62,28 @@ export const Contact = () => {
       });
       setForm(INITIAL_FORM);
     } catch (error) {
-      setStatusMessage({
-        type: 'error',
-        text: error.message || 'Unable to submit your inquiry right now. Please try again.',
-      });
+      if (isBackendValidationError(error)) {
+        setStatusMessage({
+          type: 'error',
+          text: error.message || 'Unable to submit your inquiry right now. Please try again.',
+        });
+      } else {
+        try {
+          await sendEmailNotification(emailOptions);
+          setStatusMessage({
+            type: 'success',
+            text: 'Thank you for contacting Yunify HR and IT Solutions. Your inquiry has been sent to our team.',
+          });
+          setForm(INITIAL_FORM);
+        } catch (emailErr) {
+          setStatusMessage({
+            type: 'error',
+            text:
+              emailErr.message ||
+              'Unable to submit your inquiry right now. Please email yunifyhritsolutions@gmail.com directly.',
+          });
+        }
+      }
     } finally {
       setSubmitting(false);
     }

@@ -175,18 +175,18 @@ export const About = () => {
 
                   {/* Details Column */}
                   <div className={`lg:col-span-7 ${photoOnRight ? 'lg:order-1' : 'lg:order-2'}`}>
+                    <h3 className="font-display text-2xl font-extrabold text-brand-navy sm:text-3xl">
+                      {director.name}
+                    </h3>
+
                     <span
-                      className="inline-flex rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-white"
+                      className="mt-2.5 inline-flex rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-white"
                       style={{ backgroundColor: director.accent }}
                     >
                       {director.role}
                     </span>
 
-                    <h3 className="mt-4 font-display text-2xl font-extrabold text-brand-navy sm:text-3xl">
-                      {director.name}
-                    </h3>
-
-                    <p className="mt-1 text-sm font-semibold" style={{ color: director.accent }}>
+                    <p className="mt-3 text-sm font-semibold" style={{ color: director.accent }}>
                       {COMPANY_INFO.legalName}
                     </p>
 
