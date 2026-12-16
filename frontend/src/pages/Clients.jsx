@@ -1,20 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Quote } from 'lucide-react';
 import { apiRequest } from '../api/client';
 import { OFFICIAL_CLIENTS_LIST } from '../data/companyContent';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { ClientRowSlider } from '../components/common/ClientRowSlider';
-
-const CLIENTS_PER_ROW = 10;
-
-const chunkItems = (items, size) => {
-  const chunks = [];
-  for (let i = 0; i < items.length; i += size) {
-    chunks.push(items.slice(i, i + size));
-  }
-  return chunks;
-};
 
 export const Clients = () => {
   const [clients, setClients] = useState(OFFICIAL_CLIENTS_LIST);
@@ -38,7 +28,10 @@ export const Clients = () => {
     return () => controller.abort();
   }, []);
 
-  const rows = useMemo(() => chunkItems(clients, CLIENTS_PER_ROW), [clients]);
+  const verifiedReviews = useMemo(
+    () => clients.filter((client) => client.testimonialQuote && client.testimonialQuote.trim()),
+    [clients]
+  );
 
   return (
     <div>
@@ -65,28 +58,56 @@ export const Clients = () => {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
             badge="Client Directory"
-            title="Brands We Support"
-            subtitle="Explore our client partnerships sliding automatically across three 10-client showcases—click any card to highlight it."
+            title="Companies We Work With"
+            subtitle="Proudly partnering with leading brands across e-commerce, infrastructure, retail, finance, hospitality, and technology."
           />
 
           {isLoading ? (
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {[1, 2, 3].map((n) => (
+            <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-5">
+              {[1, 2, 3, 4, 5].map((n) => (
                 <div
                   key={n}
-                  className="h-56 animate-pulse rounded-3xl border border-brand-navy/8 bg-brand-surface"
+                  className="h-32 animate-pulse rounded-2xl border border-brand-navy/8 bg-brand-surface"
                 />
               ))}
             </div>
           ) : (
-            <div className="mt-12 space-y-10">
-              {rows.map((rowItems, idx) => (
-                <ClientRowSlider
-                  key={`client-row-${idx}`}
-                  items={rowItems}
-                  rowNumber={idx + 1}
-                />
-              ))}
+            <div className="mt-12">
+              <ClientRowSlider items={clients} />
+            </div>
+          )}
+
+          {verifiedReviews.length > 0 && (
+            <div className="mt-16">
+              <SectionHeader
+                badge="Client Feedback"
+                title="Verified Client Reviews"
+                subtitle="Feedback shared directly by our partner organizations."
+              />
+              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {verifiedReviews.map((client) => (
+                  <blockquote
+                    key={`review-${client._id || client.name}`}
+                    className="flex flex-col justify-between rounded-3xl border border-brand-navy/10 bg-brand-surface p-6 shadow-sm"
+                  >
+                    <div>
+                      <Quote className="h-5 w-5 text-brand-purple" aria-hidden="true" />
+                      <p className="mt-3 text-sm leading-relaxed text-brand-navy/85">
+                        &ldquo;{client.testimonialQuote}&rdquo;
+                      </p>
+                    </div>
+                    <footer className="mt-5 border-t border-brand-navy/10 pt-3">
+                      <p className="font-display text-sm font-bold text-brand-navy">
+                        {client.testimonialAuthor || client.name}
+                      </p>
+                      <p className="text-xs text-brand-navy/65">
+                        {client.testimonialRole ? `${client.testimonialRole} · ` : ''}
+                        {client.name}
+                      </p>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
             </div>
           )}
 

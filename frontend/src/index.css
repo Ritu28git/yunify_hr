@@ -101,9 +101,37 @@ dialog::backdrop {
   animation: floatSlow 6s ease-in-out infinite;
 }
 
+@keyframes clientMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-client-marquee {
+  display: flex;
+  width: max-content;
+  animation: clientMarquee 75s linear infinite;
+  will-change: transform;
+}
+
+.client-marquee-wrapper:hover .animate-client-marquee,
+.client-marquee-wrapper:focus-within .animate-client-marquee {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow {
     animation: none;
+  }
+  .animate-client-marquee {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    row-gap: 1rem;
   }
   *,
   *::before,
