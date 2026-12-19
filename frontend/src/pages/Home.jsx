@@ -248,15 +248,15 @@ export const Home = () => {
       </section>
 
       {/* Impact Metrics Strip */}
-      <section className="bg-brand-navy py-12 sm:py-14">
+      <section className="bg-white py-10 sm:py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/12 bg-white/10 shadow-soft lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-brand-navy/10 bg-brand-navy/10 shadow-soft lg:grid-cols-4">
             {IMPACT_STATS.map((stat) => {
               const Icon = stat.icon;
               return (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-3.5 bg-[#1a2242] px-4 py-5 sm:gap-4 sm:px-7 sm:py-6"
+                  className="flex items-center gap-3.5 bg-white px-4 py-5 sm:gap-4 sm:px-7 sm:py-6"
                 >
                   <div
                     className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
@@ -269,10 +269,10 @@ export const Home = () => {
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                    <p className="font-display text-2xl font-extrabold tracking-tight text-black sm:text-3xl">
                       <AnimatedCount target={stat.target} suffix={stat.suffix} />
                     </p>
-                    <p className="mt-0.5 text-xs font-medium text-white/70 sm:text-sm">
+                    <p className="mt-0.5 text-xs font-medium text-black/80 sm:text-sm">
                       {stat.label}
                     </p>
                   </div>
