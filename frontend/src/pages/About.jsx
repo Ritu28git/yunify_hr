@@ -6,7 +6,7 @@ import { SectionHeader } from '../components/common/SectionHeader';
 const DIRECTORS = [
   {
     name: 'Anand Kumawat',
-    role: 'Director',
+    role: ' Founder Director',
     imageUrl: '/directors/anand-kumawat.jpg',
     imagePosition: 'object-[50%_85%]',
     accent: '#7928B5',
@@ -16,7 +16,7 @@ const DIRECTORS = [
   },
   {
     name: 'Yogesh Bhavasar',
-    role: 'Director',
+    role: ' Founder Director',
     imageUrl: '/directors/yogesh-bhavasar.jpg',
     accent: '#4059D8',
     summary:
@@ -107,7 +107,7 @@ export const About = () => {
                 Talent Pillar
               </p>
               <h2 className="mt-2 font-display text-xl font-bold text-brand-navy">
-                Recruitment, Staffing &amp; Payroll
+                Recruitment &amp; Staffing , Payroll
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-brand-navy/75">
                 End-to-end hiring support, flexible staffing models, and accurate payroll cycles

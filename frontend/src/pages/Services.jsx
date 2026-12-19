@@ -85,7 +85,7 @@ export const Services = () => {
             Our Services
           </span>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Specialized HR, Staffing, IT &amp; Payroll Solutions
+            Specialized Staffing &amp; recruitment, IT, Payroll Services
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">
             Structured corporate practices built to support hiring velocity, workforce flexibility,

@@ -33,7 +33,7 @@ export const Clients = () => {
         }
       })
       .catch(() => {
-        // Keep official client directory fallback if backend/DB is empty or offline
+        // Keep official Partner directory fallback if backend/DB is empty or offline
       })
       .finally(() => {
         setIsLoading(false);
@@ -108,7 +108,7 @@ export const Clients = () => {
       <section className="bg-white py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeader
-            badge="Client Directory"
+            badge="Partner Directory"
             title="Companies We Work With"
             subtitle="Proudly partnering with leading brands across e-commerce, infrastructure, retail, finance, hospitality, and technology."
           />
