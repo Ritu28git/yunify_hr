@@ -1,14 +1,28 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Quote } from 'lucide-react';
-import { apiRequest } from '../api/client';
+import { ArrowRight, CheckCircle2, AlertCircle, Quote, Send, Star } from 'lucide-react';
+import { apiRequest, sendEmailNotification } from '../api/client';
 import { OFFICIAL_CLIENTS_LIST } from '../data/companyContent';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { ClientRowSlider } from '../components/common/ClientRowSlider';
 
+const INITIAL_REVIEW_FORM = {
+  reviewerName: '',
+  companyOrRole: '',
+  rating: '5',
+  reviewText: '',
+};
+
 export const Clients = () => {
   const [clients, setClients] = useState(OFFICIAL_CLIENTS_LIST);
   const [isLoading, setIsLoading] = useState(true);
+  const [reviewForm, setReviewForm] = useState(INITIAL_REVIEW_FORM);
+  const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewStatus, setReviewStatus] = useState(null);
+
+  const reviewerNameId = useId();
+  const companyRoleId = useId();
+  const reviewTextId = useId();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -32,6 +46,43 @@ export const Clients = () => {
     () => clients.filter((client) => client.testimonialQuote && client.testimonialQuote.trim()),
     [clients]
   );
+
+  const handleReviewChange = (event) => {
+    const { name, value } = event.target;
+    setReviewForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleReviewSubmit = async (event) => {
+    event.preventDefault();
+    setSubmittingReview(true);
+    setReviewStatus(null);
+
+    try {
+      await sendEmailNotification({
+        subject: `New Client Review (${reviewForm.rating}/5) - ${reviewForm.reviewerName.trim()}`,
+        fields: {
+          'Reviewer Name': reviewForm.reviewerName.trim(),
+          'Company / Designation': reviewForm.companyOrRole.trim(),
+          Rating: `${reviewForm.rating} / 5 Stars`,
+          Review: reviewForm.reviewText.trim(),
+        },
+      });
+      setReviewStatus({
+        type: 'success',
+        text: 'Thank you! Your review has been submitted to our team.',
+      });
+      setReviewForm(INITIAL_REVIEW_FORM);
+    } catch (err) {
+      setReviewStatus({
+        type: 'error',
+        text:
+          err.message ||
+          'Unable to submit your review right now. Please try again or email yunifyhritsolutions@gmail.com.',
+      });
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   return (
     <div>
@@ -77,14 +128,16 @@ export const Clients = () => {
             </div>
           )}
 
-          {verifiedReviews.length > 0 && (
-            <div className="mt-16">
-              <SectionHeader
-                badge="Client Feedback"
-                title="Verified Client Reviews"
-                subtitle="Feedback shared directly by our partner organizations."
-              />
-              <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Client & Candidate Reviews */}
+          <div className="mt-16">
+            <SectionHeader
+              badge="Client Feedback"
+              title="Verified Client Reviews"
+              subtitle="Authentic feedback from organizations and professionals who have worked with Yunify HR and IT Solutions."
+            />
+
+            {verifiedReviews.length > 0 && (
+              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {verifiedReviews.map((client) => (
                   <blockquote
                     key={`review-${client._id || client.name}`}
@@ -108,8 +161,155 @@ export const Clients = () => {
                   </blockquote>
                 ))}
               </div>
+            )}
+
+            <div className="mx-auto mt-10 max-w-2xl rounded-3xl border border-brand-navy/10 bg-brand-surface/70 p-6 shadow-soft sm:p-8">
+              <h3 className="font-display text-xl font-bold text-brand-navy">
+                Share Your Real Review
+              </h3>
+              <p className="mt-1 text-sm text-brand-navy/70">
+                Worked with Yunify? Submit your genuine feedback for review and publication.
+              </p>
+
+              <div aria-live="polite" className="mt-4">
+                {reviewStatus && (
+                  <div
+                    role={reviewStatus.type === 'error' ? 'alert' : 'status'}
+                    className={`flex items-start gap-2.5 rounded-2xl border p-3.5 text-sm ${
+                      reviewStatus.type === 'success'
+                        ? 'border-brand-cyan/40 bg-brand-cyan/10 text-brand-navy'
+                        : 'border-brand-magenta/40 bg-brand-magenta/10 text-brand-navy'
+                    }`}
+                  >
+                    {reviewStatus.type === 'success' ? (
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-cyan"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-brand-magenta"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{reviewStatus.text}</span>
+                  </div>
+                )}
+              </div>
+
+              <form onSubmit={handleReviewSubmit} className="mt-5 space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor={reviewerNameId}
+                      className="block text-sm font-semibold text-brand-navy"
+                    >
+                      Your Name <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id={reviewerNameId}
+                      name="reviewerName"
+                      type="text"
+                      required
+                      maxLength={100}
+                      autoComplete="name"
+                      value={reviewForm.reviewerName}
+                      onChange={handleReviewChange}
+                      placeholder="Enter your name"
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-4 py-2 text-base text-brand-navy focus:border-brand-blue"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor={companyRoleId}
+                      className="block text-sm font-semibold text-brand-navy"
+                    >
+                      Company / Role <span aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id={companyRoleId}
+                      name="companyOrRole"
+                      type="text"
+                      required
+                      maxLength={120}
+                      autoComplete="organization"
+                      value={reviewForm.companyOrRole}
+                      onChange={handleReviewChange}
+                      placeholder="e.g. HR Manager, Company"
+                      className="yunify-input mt-1 min-h-[48px] w-full rounded-2xl border border-brand-navy/15 bg-white px-4 py-2 text-base text-brand-navy focus:border-brand-blue"
+                    />
+                  </div>
+                </div>
+
+                <fieldset>
+                  <legend className="block text-sm font-semibold text-brand-navy">
+                    Rating <span aria-hidden="true">*</span>
+                  </legend>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {['5', '4', '3', '2', '1'].map((val) => {
+                      const active = reviewForm.rating === val;
+                      return (
+                        <label
+                          key={val}
+                          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm font-semibold transition ${
+                            active
+                              ? 'border-brand-purple bg-brand-purple text-white'
+                              : 'border-brand-navy/15 bg-white text-brand-navy hover:border-brand-purple/40'
+                          }`}
+                        >
+                          <input
+                            type="radio"
+                            name="rating"
+                            value={val}
+                            checked={active}
+                            onChange={handleReviewChange}
+                            className="visually-hidden"
+                          />
+                          <Star
+                            className="h-3.5 w-3.5"
+                            fill={active ? 'currentColor' : 'none'}
+                            aria-hidden="true"
+                          />
+                          <span>{val}</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+
+                <div>
+                  <label
+                    htmlFor={reviewTextId}
+                    className="block text-sm font-semibold text-brand-navy"
+                  >
+                    Your Review <span aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id={reviewTextId}
+                    name="reviewText"
+                    required
+                    minLength={10}
+                    maxLength={800}
+                    rows={3}
+                    value={reviewForm.reviewText}
+                    onChange={handleReviewChange}
+                    placeholder="Share your genuine experience with Yunify..."
+                    className="yunify-input mt-1 w-full rounded-2xl border border-brand-navy/15 bg-white px-4 py-3 text-base text-brand-navy focus:border-brand-blue"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={submittingReview}
+                  className="bg-yunify-gradient inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white shadow-glow transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                  {submittingReview ? 'Submitting Review...' : 'Submit Review'}
+                </button>
+              </form>
             </div>
-          )}
+          </div>
 
           <div className="mt-14 text-center">
             <Link

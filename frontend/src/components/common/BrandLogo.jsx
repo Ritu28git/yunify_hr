@@ -15,12 +15,12 @@ export const BrandLogo = ({ darkText = true, showTagline = false }) => {
     >
       {logoAvailable ? (
         <img
-          src="/yunify-logo.png"
+          src={darkText ? '/yunify-logo.png?v=2' : '/yunify-logo-dark.png'}
           alt="Yunify HR and IT Solutions Private Limited"
           className={
             darkText
               ? 'h-12 w-auto object-contain sm:h-14'
-              : 'h-14 w-auto object-contain brightness-125 drop-shadow-[0_2px_12px_rgba(32,188,224,0.22)]'
+              : 'h-16 w-auto object-contain sm:h-20'
           }
           onError={() => setLogoAvailable(false)}
         />

@@ -1,8 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles, Layers, Workflow, ShieldCheck } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Building2,
+  Layers,
+  ShieldCheck,
+  Sparkles,
+  Users,
+  Workflow,
+} from 'lucide-react';
 import { apiRequest } from '../api/client';
-import { COMPANY_INFO, CORE_SERVICES_FALLBACK, SERVICE_DELIVERY_STEPS } from '../data/companyContent';
+import { COMPANY_INFO, CORE_SERVICES_FALLBACK } from '../data/companyContent';
 import { SectionHeader } from '../components/common/SectionHeader';
 import { ServiceRowSlider } from '../components/common/ServiceRowSlider';
 
@@ -12,6 +21,87 @@ const chunkItems = (items, size) => {
     chunks.push(items.slice(i, i + size));
   }
   return chunks;
+};
+
+const COUNT_UP_MS = 1800;
+const COUNT_HOLD_MS = 2200;
+
+const IMPACT_STATS = [
+  {
+    target: 50,
+    suffix: '+',
+    label: 'Companies Served',
+    icon: Building2,
+    color: '#4059D8',
+    bg: 'rgba(64, 89, 216, 0.16)',
+    border: 'rgba(64, 89, 216, 0.35)',
+  },
+  {
+    target: 50,
+    suffix: 'K+',
+    label: 'Candidates Placed',
+    icon: Users,
+    color: '#C32B9B',
+    bg: 'rgba(195, 43, 155, 0.16)',
+    border: 'rgba(195, 43, 155, 0.35)',
+  },
+  {
+    target: 10,
+    suffix: '+',
+    label: 'Experienced Team',
+    icon: Award,
+    color: '#20BCE0',
+    bg: 'rgba(32, 188, 224, 0.16)',
+    border: 'rgba(32, 188, 224, 0.35)',
+  },
+  {
+    target: 15,
+    suffix: '+',
+    label: 'Industries Served',
+    icon: Layers,
+    color: '#7928B5',
+    bg: 'rgba(121, 40, 181, 0.18)',
+    border: 'rgba(121, 40, 181, 0.38)',
+  },
+];
+
+const AnimatedCount = ({ target, suffix = '' }) => {
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayValue(target);
+      return undefined;
+    }
+
+    const cycleMs = COUNT_UP_MS + COUNT_HOLD_MS;
+    const startTime = performance.now();
+    let rafId = null;
+
+    const tick = (now) => {
+      const elapsedInCycle = (now - startTime) % cycleMs;
+      if (elapsedInCycle < COUNT_UP_MS) {
+        const progress = elapsedInCycle / COUNT_UP_MS;
+        const eased = 1 - Math.pow(1 - progress, 3);
+        setDisplayValue(Math.round(target * eased));
+      } else {
+        setDisplayValue(target);
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [target]);
+
+  return (
+    <span className="tabular-nums">
+      {displayValue}
+      {suffix}
+    </span>
+  );
 };
 
 export const Home = () => {
@@ -154,31 +244,38 @@ export const Home = () => {
         </div>
       </section>
 
-      {/* Synergy & Delivery Framework */}
-      <section className="bg-brand-surface py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeader
-            badge="How We Work"
-            title="Built Around People, Process &amp; Precision"
-            subtitle="Whether hiring critical talent or modernizing internal systems, our delivery workflow keeps stakeholders aligned at every stage."
-          />
-
-          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {SERVICE_DELIVERY_STEPS.map((item) => (
-              <div
-                key={item.step}
-                className="rounded-3xl border border-brand-navy/8 bg-white p-7 shadow-soft"
-              >
-                <span
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-2xl font-display text-sm font-extrabold text-white"
-                  style={{ backgroundColor: item.accent }}
+      {/* Impact Metrics Strip */}
+      <section className="bg-brand-navy py-12 sm:py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-white/12 bg-white/10 shadow-soft lg:grid-cols-4">
+            {IMPACT_STATS.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="flex items-center gap-3.5 bg-[#1a2242] px-4 py-5 sm:gap-4 sm:px-7 sm:py-6"
                 >
-                  {item.step}
-                </span>
-                <h3 className="mt-4 font-display text-lg font-bold text-brand-navy">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-brand-navy/70">{item.description}</p>
-              </div>
-            ))}
+                  <div
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border"
+                    style={{
+                      backgroundColor: stat.bg,
+                      borderColor: stat.border,
+                      color: stat.color,
+                    }}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-display text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      <AnimatedCount target={stat.target} suffix={stat.suffix} />
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-white/70 sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

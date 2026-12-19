@@ -15,6 +15,7 @@ export const CAREER_JOBS = [
     imageUrl: '/career/banking-executive.jpg',
   },
   {
+    
     id: 'bdm',
     title: 'Business Development Manager',
     imageUrl: '/career/bdm.jpg',
