@@ -27,7 +27,27 @@ const COUNT_UP_MS = 1800;
 const COUNT_HOLD_MS = 2200;
 
 const IMPACT_STATS = [
+
   {
+    target: 50000,
+    suffix: '+',
+    label: 'Candidates Placed',
+    icon: Users,
+    color: '#C32B9B',
+    bg: 'rgba(195, 43, 155, 0.16)',
+    border: 'rgba(195, 43, 155, 0.35)',
+  },
+    {
+    target: 15,
+    suffix: '+',
+    label: 'Industries Served',
+    icon: Layers,
+    color: '#7928B5',
+    bg: 'rgba(121, 40, 181, 0.18)',
+    border: 'rgba(121, 40, 181, 0.38)',
+  },
+
+   {
     target: 50,
     suffix: '+',
     label: 'Companies Served',
@@ -35,15 +55,6 @@ const IMPACT_STATS = [
     color: '#4059D8',
     bg: 'rgba(64, 89, 216, 0.16)',
     border: 'rgba(64, 89, 216, 0.35)',
-  },
-  {
-    target: 50,
-    suffix: 'K+',
-    label: 'Candidates Placed',
-    icon: Users,
-    color: '#C32B9B',
-    bg: 'rgba(195, 43, 155, 0.16)',
-    border: 'rgba(195, 43, 155, 0.35)',
   },
   {
     target: 10,
@@ -54,15 +65,7 @@ const IMPACT_STATS = [
     bg: 'rgba(32, 188, 224, 0.16)',
     border: 'rgba(32, 188, 224, 0.35)',
   },
-  {
-    target: 15,
-    suffix: '+',
-    label: 'Industries Served',
-    icon: Layers,
-    color: '#7928B5',
-    bg: 'rgba(121, 40, 181, 0.18)',
-    border: 'rgba(121, 40, 181, 0.38)',
-  },
+ 
 ];
 
 const AnimatedCount = ({ target, suffix = '' }) => {
